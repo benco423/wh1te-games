@@ -1,0 +1,318 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 3%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 4%;
+
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 188 100% 50%;
+    --accent-foreground: 0 0% 4%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 15%;
+    --input: 0 0% 12%;
+    --ring: 0 0% 100%;
+
+    --radius: 0.875rem;
+
+    /* Game-specific colors */
+    --game-cyan: 188 100% 50%;
+    --game-gold: 48 100% 50%;
+    --game-purple: 273 68% 58%;
+    --game-red: 0 100% 63%;
+    --game-green: 152 100% 50%;
+    --game-pink: 330 100% 71%;
+    --game-blue: 217 100% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html, body, #root {
+    @apply bg-background text-foreground;
+    min-height: 100%;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  body {
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .font-pixel {
+    font-family: 'Press Start 2P', system-ui, monospace;
+    letter-spacing: 0.02em;
+  }
+  .text-glow {
+    text-shadow: 0 0 20px rgba(255,255,255,0.9), 0 0 40px rgba(255,255,255,0.4);
+  }
+  .text-glow-sm {
+    text-shadow: 0 0 10px rgba(255,255,255,0.7);
+  }
+  .glass {
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .glass-strong {
+    background: rgba(15,15,15,0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .card-hover {
+    transition: transform 250ms ease, border-color 250ms ease, box-shadow 250ms ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255,255,255,0.28);
+    box-shadow: 0 0 40px rgba(255,255,255,0.12);
+  }
+}
+
+/* Background floating stars */
+@keyframes floatStar {
+  0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.85; }
+  90%  { opacity: 0.6; }
+  100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { text-shadow: 0 0 20px rgba(255,255,255,0.85), 0 0 40px rgba(255,255,255,0.35); }
+  50%      { text-shadow: 0 0 30px rgba(255,255,255,1), 0 0 60px rgba(255,255,255,0.55); }
+}
+.animate-pulse-glow { animation: pulseGlow 3.5s ease-in-out infinite; }
+
+/* Chunky 3D pixel headline — like the WH1TE GAMES logo */
+.pixel-3d {
+  font-family: 'Press Start 2P', monospace;
+  color: #ffffff;
+  letter-spacing: 0.04em;
+  text-shadow:
+    1px 1px 0 #d4d4d4,
+    2px 2px 0 #bdbdbd,
+    3px 3px 0 #a0a0a0,
+    4px 4px 0 #888,
+    5px 5px 0 #6f6f6f,
+    6px 6px 0 #555,
+    7px 7px 0 #3d3d3d,
+    8px 8px 0 #262626,
+    0 0 22px rgba(255,255,255,0.85),
+    0 0 50px rgba(255,255,255,0.45),
+    0 0 90px rgba(255,255,255,0.25);
+}
+@keyframes logoBreath {
+  0%, 100% { filter: drop-shadow(0 0 22px rgba(255,255,255,0.55)); }
+  50%      { filter: drop-shadow(0 0 38px rgba(255,255,255,0.85)); }
+}
+.animate-logo-breath { animation: logoBreath 4s ease-in-out infinite; }
+
+@keyframes liveDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.4; transform: scale(0.85); }
+}
+.animate-live-dot { animation: liveDot 1.6s ease-in-out infinite; }
+
+@keyframes pulseSoft {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.55; }
+}
+.animate-pulse-soft { animation: pulseSoft 2s ease-in-out infinite; }
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.animate-modal-in { animation: modalIn 250ms ease-out; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: fadeUp 600ms ease-out both; }
+
+/* Game cover animations */
+
+/* TicTacToe blink */
+@keyframes ttt-blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.3; }
+}
+
+/* Pixel game blur */
+@keyframes pixel-sharpen {
+  0%   { filter: blur(20px); }
+  50%  { filter: blur(2px); }
+  100% { filter: blur(20px); }
+}
+.animate-pixel-sharpen { animation: pixel-sharpen 5s ease-in-out infinite; }
+
+/* Connect4 chip drop */
+@keyframes chip-drop {
+  0%   { transform: translateY(-180px); opacity: 0; }
+  60%  { transform: translateY(8px); opacity: 1; }
+  80%  { transform: translateY(-4px); }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Bomb shake */
+@keyframes bomb-shake {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  25%      { transform: translate(-2px, 1px) rotate(-2deg); }
+  50%      { transform: translate(2px, -1px) rotate(2deg); }
+  75%      { transform: translate(-1px, 2px) rotate(-1deg); }
+}
+.animate-bomb-shake { animation: bomb-shake 0.4s ease-in-out infinite; }
+
+/* Memory flip */
+@keyframes mem-flip {
+  0%, 100% { transform: rotateY(0deg); }
+  50%      { transform: rotateY(180deg); }
+}
+
+/* Spin slow */
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+.animate-spin-slow { animation: spinSlow 14s linear infinite; }
+
+/* Item floats — generated for 20 items */
+@keyframes fly-0  { 0%{left:5vw;top:110vh;transform:rotate(0)}10%{opacity:.18}90%{opacity:.15}100%{left:8vw;top:-10vh;transform:rotate(360deg);opacity:0} }
+@keyframes fly-1  { 0%{left:-10vw;top:30vh;transform:rotate(0)}10%{opacity:.18}90%{opacity:.15}100%{left:110vw;top:25vh;transform:rotate(-360deg);opacity:0} }
+@keyframes fly-2  { 0%{left:110vw;top:60vh;transform:rotate(0)}10%{opacity:.18}90%{opacity:.15}100%{left:-10vw;top:55vh;transform:rotate(360deg);opacity:0} }
+@keyframes fly-3  { 0%{left:20vw;top:110vh;transform:rotate(0)}10%{opacity:.18}90%{opacity:.15}100%{left:35vw;top:-10vh;transform:rotate(360deg);opacity:0} }
+@keyframes fly-4  { 0%{left:-10vw;top:70vh;transform:rotate(0)}10%{opacity:.18}90%{opacity:.15}100%{left:110vw;top:40vh;transform:rotate(-360deg);opacity:0} }
+@keyframes fly-5  { 0%{left:80vw;top:-10vh;transform:rotate(0)}10%{opacity:.18}90%{opacity:.15}100%{left:60vw;top:110vh;transform:rotate(360deg);opacity:0} }
+@keyframes fly-6  { 0%{left:50vw;top:110vh;transform:rotate(0)}10%{opacity:.18}90%{opacity:.15}100%{left:70vw;top:-10vh;transform:rotate(360deg);opacity:0} }
+@keyframes fly-7  { 0%{left:110vw;top:20vh;transform:rotate(0)}10%{opacity:.18}90%{opacity:.15}100%{left:-10vw;top:45vh;transform:rotate(-360deg);opacity:0} }
+@keyframes fly-8  { 0%{left:30vw;top:-10vh;transform:rotate(0)}10%{opacity:.18}90%{opacity:.15}100%{left:50vw;top:110vh;transform:rotate(360deg);opacity:0} }
+@keyframes fly-9  { 0%{left:-10vw;top:50vh;transform:rotate(0)}10%{opacity:.18}90%{opacity:.15}100%{left:110vw;top:70vh;transform:rotate(360deg);opacity:0} }
+@keyframes fly-10 { 0%{left:90vw;top:110vh;transform:rotate(0)}10%{opacity:.18}90%{opacity:.15}100%{left:75vw;top:-10vh;transform:rotate(360deg);opacity:0} }
+@keyframes fly-11 { 0%{left:110vw;top:80vh;transform:rotate(0)}10%{opacity:.18}90%{opacity:.15}100%{left:-10vw;top:60vh;transform:rotate(-360deg);opacity:0} }
+@keyframes fly-12 { 0%{left:15vw;top:-10vh;transform:rotate(0)}10%{opacity:.18}90%{opacity:.15}100%{left:30vw;top:110vh;transform:rotate(360deg);opacity:0} }
+@keyframes fly-13 { 0%{left:-10vw;top:90vh;transform:rotate(0)}10%{opacity:.18}90%{opacity:.15}100%{left:110vw;top:85vh;transform:rotate(360deg);opacity:0} }
+@keyframes fly-14 { 0%{left:60vw;top:110vh;transform:rotate(0)}10%{opacity:.18}90%{opacity:.15}100%{left:45vw;top:-10vh;transform:rotate(360deg);opacity:0} }
+@keyframes fly-15 { 0%{left:110vw;top:40vh;transform:rotate(0)}10%{opacity:.18}90%{opacity:.15}100%{left:-10vw;top:20vh;transform:rotate(-360deg);opacity:0} }
+@keyframes fly-16 { 0%{left:40vw;top:-10vh;transform:rotate(0)}10%{opacity:.18}90%{opacity:.15}100%{left:55vw;top:110vh;transform:rotate(360deg);opacity:0} }
+@keyframes fly-17 { 0%{left:-10vw;top:15vh;transform:rotate(0)}10%{opacity:.18}90%{opacity:.15}100%{left:110vw;top:30vh;transform:rotate(360deg);opacity:0} }
+@keyframes fly-18 { 0%{left:75vw;top:110vh;transform:rotate(0)}10%{opacity:.18}90%{opacity:.15}100%{left:90vw;top:-10vh;transform:rotate(360deg);opacity:0} }
+@keyframes fly-19 { 0%{left:110vw;top:55vh;transform:rotate(0)}10%{opacity:.18}90%{opacity:.15}100%{left:-10vw;top:75vh;transform:rotate(-360deg);opacity:0} }
+
+@keyframes explosion-pulse {
+  0%   { transform: scale(0.2); opacity: 0; }
+  20%  { transform: scale(1); opacity: 1; }
+  60%  { transform: scale(1.4); opacity: 0.85; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+@keyframes particle-fly {
+  0%   { transform: translate(-50%, -50%) translate(0, 0); opacity: 1; }
+  70%  { opacity: 1; }
+  100% { transform: translate(-50%, -50%) translate(var(--tx, 0), var(--ty, 0)); opacity: 0; }
+}
+
+/* ===== Pre-Match countdown animation ===== */
+@keyframes count-pop {
+  0%   { transform: scale(0.4); opacity: 0; }
+  35%  { transform: scale(1.2); opacity: 1; }
+  70%  { transform: scale(1.0); opacity: 1; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+.animate-count-pop { animation: count-pop 0.7s ease-out both; }
+
+/* Pixel game shatter / reassembly */
+@keyframes pixelShatter {
+  0%   { transform: translate(calc((var(--tx, 30) - 50) * 1vw), calc((var(--ty, 30) - 50) * 1vh)) scale(0); opacity: 0; }
+  35%  { transform: translate(0,0) scale(1); opacity: 0.9; }
+  70%  { transform: translate(0,0) scale(1); opacity: 0.6; }
+  100% { transform: translate(0,0) scale(1); opacity: 0.15; }
+}
+
+/* TicTacToe cell pulse */
+@keyframes cellPulse {
+  0%   { transform: scale(0.3); opacity: 0; }
+  50%  { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.85; }
+}
+
+/* Connect4 chip drop */
+@keyframes chipDrop {
+  0%   { transform: translateY(-110vh); opacity: 0; }
+  60%  { transform: translateY(0); opacity: 1; }
+  70%  { transform: translateY(-12px); }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Build crafting pulse */
+@keyframes craftPulse {
+  0%, 100% { transform: scale(0.85); opacity: 0.6; }
+  50%      { transform: scale(1.05); opacity: 1; }
+}
+
+/* Memory card flip */
+@keyframes cardFlip {
+  0%   { transform: rotateY(0deg) scale(0); opacity: 0; }
+  40%  { transform: rotateY(180deg) scale(1); opacity: 1; }
+  100% { transform: rotateY(360deg) scale(1); opacity: 0.9; }
+}
+
+/* Replika block pulse */
+@keyframes replikaPulse {
+  0%, 100% { opacity: 0.4; }
+  50%      { opacity: 1; }
+}
+
+/* Bomb pulse */
+@keyframes bombPulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50%      { opacity: 1; transform: scale(1.06); }
+}
+
+/* ===== Tutorial highlight: dim everything except the games grid ===== */
+.tutorial-dim-all { position: relative; }
+.tutorial-dim-all::after {
+  content: ""; position: fixed; inset: 0; z-index: 45;
+  background: rgba(0,0,0,0.78); pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.tutorial-spotlight { position: relative; z-index: 50 !important; }
+.tutorial-spotlight-card {
+  filter: brightness(1.25) saturate(1.15);
+  box-shadow: 0 0 60px rgba(255,255,255,0.45), 0 0 120px hsl(var(--game-cyan) / 0.35) !important;
+  transition: filter 0.3s, box-shadow 0.3s;
+}
+
+/* ===== Cash deposit celebration ===== */
+@keyframes cash-fall {
+  0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(115vh) translateX(var(--drift, 0)) rotate(var(--rot, 360deg)); opacity: 0; }
+}
+@keyframes cash-pop {
+  0%   { transform: scale(0.4); opacity: 0; }
+  25%  { transform: scale(1.15); opacity: 1; }
+  60%  { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.05); opacity: 0; }
+}
+.animate-cash-pop { animation: cash-pop 2.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
